@@ -202,6 +202,8 @@ p.section-sub {
   gap: 8px;
 }
 
+.try-section { margin-top: 22px; }
+
 .holiday-head {
   font-size: 12px;
   font-weight: 700;
@@ -573,10 +575,19 @@ footer.util button.btn { flex: 1; }
       {"name": "Pomegranate Spritz", "time": "", "recipeUrl": "https://drive.google.com/file/d/14FIiH46IycsBZwRSRmkr9HmVyPdgzeBn/view", "ingredients": [{"ingredient": "Elderflower liqueur (St-Germain)", "qty": "2 oz per drink", "category": "Beverages"}, {"ingredient": "Pomegranate juice", "qty": "2 oz per drink", "category": "Beverages"}, {"ingredient": "Club soda", "qty": "1 oz per drink", "category": "Beverages"}, {"ingredient": "Prosecco", "qty": "3 oz per drink", "category": "Beverages"}, {"ingredient": "Fresh mint (leaves + garnish)", "qty": "1 bunch", "category": "Produce"}, {"ingredient": "Pomegranate arils (garnish)", "qty": "To taste", "category": "Produce"}]}
     ] }
   ];
-  var ALL_RECIPES = RECIPES.slice();
+  // Recipes to try: new recipes we haven't settled on yet, shown in their own
+  // fold-out section. Same shape as RECIPES. To promote one after we've cooked
+  // it a few times and liked it, move its entry into RECIPES (keep the name
+  // the same, so a list it's already picked on isn't affected).
+  var TO_TRY = { name: 'Recipes to Try', icon: '🧪', recipes: [
+      {"name": "Spinach Egg Bites", "time": "45 min", "recipeUrl": "https://drive.google.com/file/d/17YHbPIDETatGuSBUYPA9Kzd3T378x4OJ/view", "ingredients": [{"ingredient": "Olive oil", "qty": "For greasing", "category": "Pantry & Oils"}, {"ingredient": "Frozen chopped spinach", "qty": "2 packages (10 oz each)", "category": "Frozen"}, {"ingredient": "Scallions / green onions", "qty": "4 stalks", "category": "Produce"}, {"ingredient": "Eggs", "qty": "6 large", "category": "Dairy & Refrigerated"}, {"ingredient": "Cottage cheese", "qty": "2 cups (16 oz)", "category": "Dairy & Refrigerated"}, {"ingredient": "Parmesan cheese (grated)", "qty": "1/4 cup", "category": "Dairy & Refrigerated"}, {"ingredient": "Ground nutmeg", "qty": "1 pinch", "category": "Spices & Seasonings"}, {"ingredient": "Salt", "qty": "To taste", "category": "Spices & Seasonings"}, {"ingredient": "Black pepper", "qty": "To taste", "category": "Spices & Seasonings"}, {"ingredient": "All-purpose flour", "qty": "6 tbsp", "category": "Pantry & Baking"}, {"ingredient": "Baking powder", "qty": "1 tsp", "category": "Pantry & Baking"}]}
+  ] };
+
+  var ALL_RECIPES = RECIPES.concat(TO_TRY.recipes);
   HOLIDAYS.forEach(function (h) { ALL_RECIPES = ALL_RECIPES.concat(h.recipes); });
 
-  CSS_TEXT += ".holiday-head{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 8px}" +
+  CSS_TEXT += ".try-section{margin-top:22px}" +
+    ".holiday-head{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 8px}" +
     ".holiday-group{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}" +
     ".holiday-toggle{width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;background:none;border:none;font-family:inherit;font-size:15.5px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer}" +
     ".holiday-toggle .icon{font-size:19px}.holiday-toggle .count{margin-left:auto;font-size:12.5px;color:var(--muted)}" +
@@ -794,6 +805,10 @@ footer.util button.btn { flex: 1; }
     if (recipesExpanded) {
       section.appendChild(buildRecipeList(RECIPES));
 
+      if (TO_TRY.recipes.length) {
+        section.appendChild(el('div', { class: 'try-section' }, [buildHolidayGroup(TO_TRY)]));
+      }
+
       var holidays = HOLIDAYS.filter(function (h) { return h.recipes.length; });
       if (holidays.length) {
         section.appendChild(el('h3', { class: 'holiday-head', text: 'Holidays' }));
@@ -823,7 +838,8 @@ footer.util button.btn { flex: 1; }
     return list;
   }
 
-  // One holiday: a header you tap to fold its recipes open or closed.
+  // One fold-out group (a holiday, or Recipes to Try): a header you tap to
+  // fold its recipes open or closed.
   function buildHolidayGroup(h) {
     var open = holidaysOpen.indexOf(h.name) !== -1;
     var picked = h.recipes.filter(function (r) { return STATE.selectedRecipes.indexOf(r.name) !== -1; }).length;
