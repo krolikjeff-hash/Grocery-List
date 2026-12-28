@@ -40,8 +40,8 @@ messages. Private notes live in the owner's project folder, not here.
 
 ## Resume here
 Open items, in order:
-1. **Recipe cards in one place anyone can open.** Many `recipeUrl` links ask for a sign-in. The storage location is the
-   owner's decision and is not settled; get their OK before making any link public. Then replace each `recipeUrl`.
+1. **Recipe cards in one place anyone can open.** Many `recipeUrl` links ask for a sign-in. The
+   cards are moving to shared Dropbox links: try Spinach Egg Bites on a few phones first, then replace each `recipeUrl`.
 2. **Spinach Egg Bites button:** its link is private until item 1 is done.
 3. **Idea, not requested:** a "Cooked it" tally with a Promote button after about three times. Read the
    `normalizeState()` gotcha first.
