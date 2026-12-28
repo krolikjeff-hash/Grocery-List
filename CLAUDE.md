@@ -23,6 +23,8 @@ messages. Private notes live in the owner's project folder, not here.
 ## Common changes
 - **Add a recipe:** new ones go in `TO_TRY`. Reuse existing ingredient names and categories ("Eggs", "Scallions / green
   onions"), because ingredients only merge on the list when both match exactly.
+- **Recipe cards:** every `recipeUrl` is a public, view-only Dropbox link to one PDF, named exactly like the recipe. End
+  the link in `&raw=1`, not `&dl=0`, so the PDF opens directly instead of Dropbox's page. Check a new one signed out.
 - **Promote a recipe:** only when the owner says so. Move its entry from `TO_TRY` to `RECIPES` and keep the name the same.
 - **Test before pushing:** `python tests/test_app.py index.html`. It fakes Firebase, so it can't touch the real list.
   Setup is in the file's header.
@@ -39,10 +41,6 @@ messages. Private notes live in the owner's project folder, not here.
   use a service worker. Its own note says it can be deleted after a couple of weeks.
 
 ## Resume here
-Open items, in order:
-1. **Recipe cards in one place anyone can open.** Many `recipeUrl` links ask for a sign-in. The
-   cards are moving to shared Dropbox links: try Spinach Egg Bites on a few phones first, then replace each `recipeUrl`.
-2. **Spinach Egg Bites button:** already on its shared Dropbox link; waiting for the phone test. Links use the `&raw=1`
-   ending, which opens the PDF itself instead of Dropbox's page.
-3. **Idea, not requested:** a "Cooked it" tally with a Promote button after about three times. Read the
+Open items:
+1. **Idea, not requested:** a "Cooked it" tally with a Promote button after about three times. Read the
    `normalizeState()` gotcha first.
