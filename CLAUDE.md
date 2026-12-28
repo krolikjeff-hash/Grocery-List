@@ -42,6 +42,7 @@ messages. Private notes live in the owner's project folder, not here.
 Open items, in order:
 1. **Recipe cards in one place anyone can open.** Many `recipeUrl` links ask for a sign-in. The
    cards are moving to shared Dropbox links: try Spinach Egg Bites on a few phones first, then replace each `recipeUrl`.
-2. **Spinach Egg Bites button:** its link is private until item 1 is done.
+2. **Spinach Egg Bites button:** already on its shared Dropbox link; waiting for the phone test. Links use the `&raw=1`
+   ending, which opens the PDF itself instead of Dropbox's page.
 3. **Idea, not requested:** a "Cooked it" tally with a Promote button after about three times. Read the
    `normalizeState()` gotcha first.
